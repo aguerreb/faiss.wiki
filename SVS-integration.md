@@ -22,7 +22,6 @@ SVS indices in Faiss operate on plain float32 vectors out of the box, but they c
     *   Fast, on-the-fly decompression for distance computation.
     *   SIMD-optimized layout ([Turbo LVQ](https://arxiv.org/abs/2402.02044)).
     * Robust to distribution shifts.
-    
 *   **Variants:**
     *   **LVQ4x4:** 8 bits/dim, fast search, large memory savings.
     *   **LVQ4x8:** 12 bits/dim, higher recall when needed.

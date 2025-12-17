@@ -1,11 +1,7 @@
 # Faiss + Scalable Vector Search Usage
 
 This guide shows how to instantiate, configure, and query SVS indices and how to enable LVQ/LeanVec compression through the Faiss API surface.
-
-## Building Faiss with SVS enabled
-Complete.
-
-## Building and searching 
+See [Building with Intel SVS](https://github.com/facebookresearch/faiss/blob/main/INSTALL.md#building-with-intelr-svs) for details on how to enable SVS.
 
 SVS indices behave as any other Faiss index.
 
