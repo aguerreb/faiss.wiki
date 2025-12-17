@@ -39,7 +39,7 @@ The following examples show how to use the Vamana index with LVQ and LeanVec vec
 
 ```python
 # LVQ
-lvq_idx = faiss.IndexSVSVamanaLVQ(d, faiss.METRIC_L2, faiss.LVQ4x8)                     
+lvq_idx = faiss.IndexSVSVamanaLVQ(d, graph_max_degree, faiss.METRIC_L2, faiss.SVS_LVQ4x8)  
 lvq_idx.add(xb)
 lvq_idx.search(xq, k)
 ```
@@ -48,7 +48,7 @@ lvq_idx.search(xq, k)
 ```python
 # LeanVec
 leanvec_dim = 256  # Target dimensionality, set to 0 for default d//2
-leanvec_idx = faiss.IndexSVSVamanaLeanVec(d, faiss.METRIC_L2, leanvec_dim, faiss.LeanVec4x8)      
+leanvec_idx = faiss.IndexSVSVamanaLeanVec(d, graph_max_degree, faiss.METRIC_L2, leanvec_dim, faiss.SVS_LeanVec4x8)
 leanvec_idx.train(xb)
 leanvec_idx.add(xb)
 leanvec_idx.search(xq, k)
