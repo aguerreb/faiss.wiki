@@ -1,9 +1,8 @@
-# Faiss + Scalable Vector Search Usage
+# Faiss + SVS - Usage
 
-This guide shows how to instantiate, configure, and query SVS indices and how to enable LVQ/LeanVec compression through the Faiss API surface.
-See [Building with Intel SVS](https://github.com/facebookresearch/faiss/blob/main/INSTALL.md#building-with-intelr-svs) for details on how to enable SVS.
+This guide shows how to instantiate, configure, and query SVS indices and how to enable LVQ/LeanVec compression in Faiss. To build Faiss with SVS support, see [Building with Intel SVS](https://github.com/facebookresearch/faiss/blob/main/INSTALL.md#building-with-intelr-svs).
 
-SVS indices behave as any other Faiss index.
+SVS indexes behave as any other Faiss index.
 
 In Python
 
@@ -11,7 +10,7 @@ In Python
 graph_max_degree = 32
 index = faiss.IndexSVSVamana(d, graph_max_degree) # build the index (DynamicVamana, float32)
 
-print(index.is_trained)
+print(index.is_trained)        # no training necessary
 index.add(xb)                  # add vectors to the index
 print(index.ntotal)
 
@@ -30,12 +29,15 @@ index.search(xq, k)
 In C++
 
 ```
-Complete
+auto graph_max_degree = 32
+faiss::IndexSVSVamana index(d, graph_max_degree);
+index.add(nb, xb);
+index.search(nq, xq, k, D, I);
 ```
 
 ## Enabling vector compression: LVQ and LeanVec
 
-The following examples show how to use the Vamana index with LVQ and LeanVec vector compression. **These are enabled on Intel hardware only**.
+The following examples show how to use the SVS Vamana index with LVQ and LeanVec vector compression. **These are enabled on Intel CPUs only**.
 
 ```python
 # LVQ
@@ -44,12 +46,11 @@ lvq_idx.add(xb)
 lvq_idx.search(xq, k)
 ```
 
-
 ```python
 # LeanVec
 leanvec_dim = 256  # Target dimensionality, set to 0 for default d//2
 leanvec_idx = faiss.IndexSVSVamanaLeanVec(d, graph_max_degree, faiss.METRIC_L2, leanvec_dim, faiss.SVS_LeanVec4x8)
-leanvec_idx.train(xb)
+leanvec_idx.train(xb)  # must train on representative sample of vectors
 leanvec_idx.add(xb)
 leanvec_idx.search(xq, k)
 
@@ -73,8 +74,20 @@ leanvec_idx2 = faiss.index_factory(d, 'SVSVamana32,LeanVec4x8_256', faiss.METRIC
 
 In C++
 
+```c++
+// LVQ
+faiss::IndexSVSVamanaLVQ index(d, graph_max_degree, faiss::METRIC_L2,faiss::SVSStorageKind::SVS_LVQ4x4);
+index.add(nb, xb);
+index.search(nq, xq, k, D, I);
 ```
-Complete
+
+```c++
+// LeanVec
+auto leanvec_dim = 256
+faiss::IndexSVSVamanaLeanVec index(d, graph_max_degree, faiss::METRIC_L2,leanvec_dim, faiss::SVSStorageKind::SVS_LeanVec4x8);
+index.train(nb, xb);
+index.add(nb, xb);
+index.search(nq, xq, k, D, I);
 ```
 
 
