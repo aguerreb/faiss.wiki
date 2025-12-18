@@ -29,7 +29,7 @@ index.search(xq, k)
 In C++
 
 ```
-auto graph_max_degree = 32
+auto graph_max_degree = 32;
 faiss::IndexSVSVamana index(d, graph_max_degree);
 index.add(nb, xb);
 index.search(nq, xq, k, D, I);
@@ -76,14 +76,14 @@ In C++
 
 ```c++
 // LVQ
-faiss::IndexSVSVamanaLVQ index(d, graph_max_degree, faiss::METRIC_L2,faiss::SVSStorageKind::SVS_LVQ4x4);
+faiss::IndexSVSVamanaLVQ index(d, graph_max_degree, faiss::METRIC_L2, faiss::SVSStorageKind::SVS_LVQ4x4);
 index.add(nb, xb);
 index.search(nq, xq, k, D, I);
 ```
 
 ```c++
 // LeanVec
-auto leanvec_dims = 128
+auto leanvec_dims = 128;
 faiss::IndexSVSVamanaLeanVec index(d, graph_max_degree, faiss::METRIC_L2,leanvec_dims, faiss::SVSStorageKind::SVS_LeanVec4x8);
 index.train(nb, xb);
 index.add(nb, xb);
