@@ -48,8 +48,8 @@ lvq_idx.search(xq, k)
 
 ```python
 # LeanVec
-leanvec_dim = 256  # Target dimensionality, set to 0 for default d//2
-leanvec_idx = faiss.IndexSVSVamanaLeanVec(d, graph_max_degree, faiss.METRIC_L2, leanvec_dim, faiss.SVS_LeanVec4x8)
+leanvec_dims = 128  # Target reduced dimensionality, set to 0 for default d//2; must be < d
+leanvec_idx = faiss.IndexSVSVamanaLeanVec(d, graph_max_degree, faiss.METRIC_L2, leanvec_dims, faiss.SVS_LeanVec4x8)
 leanvec_idx.train(xb)  # must train on representative sample of vectors
 leanvec_idx.add(xb)
 leanvec_idx.search(xq, k)
@@ -65,11 +65,11 @@ Same examples using the index factory:
 # example of using index factory for SVS Vamana with LVQ compression
 lvq_idx = faiss.index_factory(d, 'SVSVamana32,LVQ4x4', faiss.METRIC_L2)           
 
-# example of using index factory for SVS Vamana LeanVec, default leanvec_dim = d//2
+# example of using index factory for SVS Vamana LeanVec, default leanvec_dims = d//2
 leanvec_idx = faiss.index_factory(d, 'SVSVamana32,LeanVec4x8', faiss.METRIC_L2)     
 
-# example of using index factory for SVS Vamana LeanVec with leanvec_dim = 256
-leanvec_idx2 = faiss.index_factory(d, 'SVSVamana32,LeanVec4x8_256', faiss.METRIC_L2) 
+# example of using index factory for SVS Vamana LeanVec with leanvec_dims = 128
+leanvec_idx2 = faiss.index_factory(d, 'SVSVamana32,LeanVec4x8_128', faiss.METRIC_L2) 
 ```
 
 In C++
@@ -83,8 +83,8 @@ index.search(nq, xq, k, D, I);
 
 ```c++
 // LeanVec
-auto leanvec_dim = 256
-faiss::IndexSVSVamanaLeanVec index(d, graph_max_degree, faiss::METRIC_L2,leanvec_dim, faiss::SVSStorageKind::SVS_LeanVec4x8);
+auto leanvec_dims = 128
+faiss::IndexSVSVamanaLeanVec index(d, graph_max_degree, faiss::METRIC_L2,leanvec_dims, faiss::SVSStorageKind::SVS_LeanVec4x8);
 index.train(nb, xb);
 index.add(nb, xb);
 index.search(nq, xq, k, D, I);
